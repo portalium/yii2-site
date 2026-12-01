@@ -29,6 +29,8 @@ class Mailer extends CoreMailer
         try {
             return parent::send($message);
         } catch (TransportExceptionInterface $e) {
+            // Only the message: getDebug() would carry the SMTP AUTH exchange.
+            Yii::error('SMTP send failed: ' . $e->getMessage(), __METHOD__);
             return false;
         }
     }

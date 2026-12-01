@@ -41,9 +41,31 @@ class Module extends \portalium\base\Module
                 'GET values' => 'values',
             ],
         ],
+        [
+            'class' => 'yii\rest\UrlRule',
+            'controller' => [
+                'site/health',
+            ],
+            'pluralize' => false,
+            'patterns' => [
+                'GET,HEAD status' => 'status',
+            ],
+        ],
     ];
 
     public static $tablePrefix = 'site_';
+
+    /**
+     * Settings any signed-in user may read through GET /site/setting/settings (besides the user preference
+     * settings). Only non-secret names belong here; an application adds its own in the module configuration.
+     */
+    public $apiPublicSettings = [
+        'app::title',
+        'app::language',
+        'site::timezone',
+        'site::privacy_policy_url',
+        'site::support_url',
+    ];
 
     private static $settingTableExists = [];
 

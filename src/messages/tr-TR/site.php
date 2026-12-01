@@ -85,6 +85,7 @@ return [
     'Login Page Layout' => 'Giriş Sayfası Düzeni',
     'Application Logo Wide' => 'Geniş Uygulama Logosu',
     'Application Logo Square' => 'Uygulama Logosu Kare',
+    'Application Login Image' => 'Uygulama Giriş Görseli',
     'Register Confirmation' => 'Kayıt Onayı',
     'User Registration Status' => 'Kullanıcı Kayıt Durumu',
     'Default Admin Role' => 'Varsayılan Yönetici Rolü',
@@ -164,4 +165,13 @@ return [
     'A new API key will be generated and the current one will stop working immediately. CLI sessions and scripts using it must log in again. Do you approve?' => 'Yeni bir API anahtarı üretilecek ve mevcut anahtar hemen geçersiz olacak. Bu anahtarı kullanan CLI oturumları ve betikler yeniden giriş yapmalı. Onaylıyor musunuz?',
     'Use this key to sign in to the NovaVision CLI: {command}' => 'NovaVision CLI\'a giriş için bu anahtarı kullanın: {command}',
     'Send' => 'Gönder',
+    // SMS verification
+    'Phone Verification' => 'Telefon Doğrulama',
+    'Your phone number is verified:' => 'Telefon numaranız doğrulandı:',
+    'Your phone number is not verified yet.' => 'Telefon numaranız henüz doğrulanmadı.',
+    'Phone Number' => 'Telefon Numarası',
+    'Use the international format, e.g. +905551234567' => 'Uluslararası formatta yazın, örn. +905551234567',
+    'Verify a Different Number' => 'Başka Bir Numarayı Doğrula',
+    'Send Verification Code' => 'Doğrulama Kodu Gönder',
+    'Leave empty to keep the current value' => 'Mevcut değeri korumak için boş bırakın',
 ];

@@ -44,8 +44,17 @@ class ActiveForm
         if (in_array($model->type, [Form::TYPE_INPUTFILE, Form::TYPE_TEXTAREA, Form::TYPE_CHECKBOX, Form::TYPE_RADIO, Form::TYPE_RADIOLIST, Form::TYPE_LISTBOX, Form::TYPE_DROPDOWNLIST]))
             return $form->field($model, "[$index]value")->$method(self::configT(self::getConfigData($model)))->label($label);
 
-        if (in_array($model->type, [Form::TYPE_INPUTTEXT, Form::TYPE_INPUTPASSWORD]))
+        if (in_array($model->type, [Form::TYPE_INPUTTEXT]))
             return $form->field($model, "[$index]value")->$method()->label($label);
+
+        if (in_array($model->type, [Form::TYPE_INPUTPASSWORD])) {
+            // The stored secret is never written into the page; an empty submit keeps it (see the update actions).
+            $options = ['value' => '', 'autocomplete' => 'new-password'];
+            if ((string) $model->value !== '') {
+                $options['placeholder'] = Module::t('Leave empty to keep the current value');
+            }
+            return $form->field($model, "[$index]value")->$method($options)->label($label);
+        }
 
         if (in_array($model->type, [Form::TYPE_INPUT]))
             return $form->field($model, "[$index]value")->$method($model->config)->label($label);

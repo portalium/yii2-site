@@ -10,10 +10,14 @@ use portalium\user\models\User;
 use portalium\site\models\SignupForm;
 use portalium\site\models\LoginForm;
 use portalium\rest\ActiveController as RestActiveController;
+use portalium\site\models\Form;
+use yii\web\BadRequestHttpException;
 use yii\web\ForbiddenHttpException;
 
 class SettingController extends RestActiveController
 {
+    private const MAX_SETTINGS = 100;
+
     public $modelClass = 'portalium\site\models\Setting';
     public function behaviors()
     {
@@ -65,6 +69,7 @@ class SettingController extends RestActiveController
             'privacy' => ['GET'],
             'support' => ['GET'],
             'app-info' => ['GET'],
+            'settings' => ['GET', 'POST'],
         ]);
     }
 
@@ -92,6 +97,51 @@ class SettingController extends RestActiveController
             'privacy_policy_url' => $this->getSettingValue('site::privacy_policy_url'),
             'support_url' => $this->getSettingValue('site::support_url'),
         ];
+    }
+
+    /**
+     * GET or POST /site/setting/settings with settings = ["name", ...] (body, or query as an array or a
+     * comma-separated list): the values of several settings at once, as name => value.
+     *
+     * Open to every signed-in user, so it only returns what the user may read: an administrator
+     * (siteAPISettingIndex) any setting, everyone else the user preference settings (is_preference = 1) and the
+     * names listed in the site module's $apiPublicSettings. Password-type settings are never returned. A name that
+     * is not allowed or does not exist reads as null.
+     */
+    public function actionSettings()
+    {
+        $names = Yii::$app->request->getBodyParam('settings', Yii::$app->request->get('settings'));
+        if (is_string($names)) {
+            $names = explode(',', $names);
+        }
+        if (!is_array($names)) {
+            throw new BadRequestHttpException('Null or empty settings param!');
+        }
+        $names = array_values(array_unique(array_filter(array_map(
+            fn ($name) => is_string($name) ? trim($name) : '',
+            $names
+        ), fn ($name) => $name !== '')));
+        if ($names === []) {
+            throw new BadRequestHttpException('Null or empty settings param!');
+        }
+        if (count($names) > self::MAX_SETTINGS) {
+            throw new BadRequestHttpException('At most ' . self::MAX_SETTINGS . ' settings can be read at once.');
+        }
+
+        $isAdmin = Yii::$app->user->can('siteAPISettingIndex');
+        $public = (array) (Yii::$app->getModule('site')->apiPublicSettings ?? []);
+        $settings = Setting::find()->where(['name' => $names])->indexBy('name')->all();
+
+        $result = [];
+        foreach ($names as $name) {
+            $setting = $settings[$name] ?? null;
+            $readable = $setting !== null
+                && (int) $setting->type !== Form::TYPE_INPUTPASSWORD
+                && ($isAdmin || (int) $setting->is_preference === 1 || in_array($name, $public, true));
+            $result[$name] = $readable ? $this->getSettingValue($name) : null;
+        }
+
+        return $result;
     }
 
     private function getSettingValue($name)

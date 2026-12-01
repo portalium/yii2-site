@@ -40,6 +40,19 @@ class Setting extends ActiveRecord
         }, $this);
     }
 
+    /**
+     * REST representation: the value of a password-type setting (SMTP, SMS provider passwords …) is never sent.
+     */
+    public function fields()
+    {
+        $fields = parent::fields();
+        $fields['value'] = function ($model) {
+            return (int) $model->type === Form::TYPE_INPUTPASSWORD ? null : $model->value;
+        };
+
+        return $fields;
+    }
+
     public function attributeLabels()
     {
         return [

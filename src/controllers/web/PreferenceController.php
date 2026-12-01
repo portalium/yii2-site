@@ -11,6 +11,7 @@ use portalium\web\Controller as WebController;
 use portalium\site\models\Preference;
 use portalium\site\models\PreferenceSearch;
 use portalium\site\models\SettingValue;
+use portalium\site\models\Form;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -85,6 +86,9 @@ class PreferenceController extends WebController
 
             //setting is updating
             $valueModel->value = $preferenceData["$setting->module-$setting->id"]['value'];
+            if ((int) $setting->type === Form::TYPE_INPUTPASSWORD && $valueModel->value === '') {
+                continue;
+            }
             $valueModel->scenario = $setting->type;
 
             if ($valueModel->validate()) {

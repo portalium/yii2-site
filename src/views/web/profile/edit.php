@@ -100,3 +100,60 @@ $changePassForm = ActiveForm::begin(['method' => 'post', 'action' => ['profile/e
 
 <?php Panel::end() ?>
 <?php ActiveForm::end(); ?>
+
+<?php
+/*
+ * Phone verification. The form only opens the auth module's request page with the number prefilled; the number is
+ * saved on the account after its SMS code is confirmed there. Shown only while SMS is enabled.
+ */
+$smsVerification = class_exists(\portalium\auth\components\SmsVerificationService::class)
+    && \portalium\auth\components\SmsVerificationService::isAvailable();
+$telNo = (string) ($telNo ?? '');
+$smsVerified = !empty($smsVerified) && $telNo !== '';
+?>
+<?php if ($smsVerification) : ?>
+<?php ActiveForm::begin([
+    'method' => 'get',
+    'action' => ['/auth/default/request-sms-verification'],
+    'options' => ['id' => 'verify-phone-form'],
+]); ?>
+<?php Panel::begin([
+    'title' => Html::encode(Module::t('Phone Verification')),
+    'actions' => [
+        'header' => [],
+        'footer' => [
+            Html::submitButton(
+                $smsVerified ? Module::t('Verify a Different Number') : Module::t('Send Verification Code'),
+                ['class' => 'btn btn-success']
+            ),
+        ],
+    ],
+]) ?>
+
+<?php if ($smsVerified) : ?>
+    <div class="alert alert-success d-flex align-items-center">
+        <i class="fa fa-check-circle me-2"></i>
+        <div><?= Html::encode(Module::t('Your phone number is verified:')) ?> <strong><?= Html::encode($telNo) ?></strong></div>
+    </div>
+<?php else : ?>
+    <div class="alert alert-warning d-flex align-items-center">
+        <i class="fa fa-exclamation-triangle me-2"></i>
+        <div><?= Html::encode(Module::t('Your phone number is not verified yet.')) ?></div>
+    </div>
+<?php endif; ?>
+
+<div class="mb-3">
+    <label for="verify-sms-tel-no" class="form-label"><?= Html::encode(Module::t('Phone Number')) ?></label>
+    <?= Html::input('tel', 'tel_no', $telNo, [
+        'id' => 'verify-sms-tel-no',
+        'class' => 'form-control',
+        'placeholder' => '+905551234567',
+        'maxlength' => 16,
+        'autocomplete' => 'tel',
+    ]) ?>
+    <div class="form-text"><?= Html::encode(Module::t('Use the international format, e.g. +905551234567')) ?></div>
+</div>
+
+<?php Panel::end() ?>
+<?php ActiveForm::end(); ?>
+<?php endif; ?>

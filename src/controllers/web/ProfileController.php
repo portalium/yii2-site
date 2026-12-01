@@ -46,7 +46,8 @@ class ProfileController extends WebController
         return $this->render('edit', [
             'modelProfile' => $modelProfile,
             'modelPassword' => $modelPassword,
-
+            'telNo' => (string) $user->tel_no,
+            'smsVerified' => (int) $user->sms_verified === User::SMS_VERIFY,
         ]);
     }
 
@@ -80,6 +81,8 @@ class ProfileController extends WebController
         return $this->render('edit', [
             'modelPassword' => $modelPassword,
             'modelProfile' => $modelProfile,
+            'telNo' => (string) $user->tel_no,
+            'smsVerified' => (int) $user->sms_verified === User::SMS_VERIFY,
         ]);
     }
 

@@ -7,6 +7,7 @@ use portalium\site\Module;
 use yii\helpers\ArrayHelper;
 use portalium\site\models\Setting;
 use portalium\site\models\SettingValue;
+use portalium\site\models\Form;
 use portalium\web\Controller as WebController;
 
 class SettingController extends WebController
@@ -47,6 +48,9 @@ class SettingController extends WebController
             }
 
             $valueModel->value = $settingsData["$setting->module-$setting->id"]['value'];
+            if ((int) $setting->type === Form::TYPE_INPUTPASSWORD && $valueModel->value === '') {
+                continue;
+            }
 
             $valueModel->scenario = $setting->type;
             if ($valueModel->validate()) {
