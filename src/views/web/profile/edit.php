@@ -13,7 +13,10 @@ use portalium\site\bundles\ProfileAsset;
 ProfileAsset::register($this);
 
 $this->title = Module::t('Edit Account');
-$this->params['breadcrumbs'][] = ['label' => Module::t('Setting'), 'url' => ['setting/index']];
+// Only the settings admin can open the settings page; others see the step without a link instead of a 403.
+$this->params['breadcrumbs'][] = Yii::$app->user->can('siteWebSettingIndex')
+    ? ['label' => Module::t('Setting'), 'url' => ['setting/index']]
+    : Module::t('Setting');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
