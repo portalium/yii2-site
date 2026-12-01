@@ -35,7 +35,7 @@
   justify-content: center;
   background: #1d2520;
   color: #ffffff;
-  font-size: 13px;
+  font-size: var(--nv-text-base, 13px);
   font-weight: 700;
   object-fit: cover;
 }
@@ -56,7 +56,7 @@
 }
 
 .account-card-email {
-  font-size: 12px;
+  font-size: var(--nv-text-sm, 12px);
   color: #5c6860;
   white-space: nowrap;
   overflow: hidden;
@@ -74,7 +74,7 @@
   border: 1px solid #e2e6e0;
   border-radius: 12px;
   box-shadow: 0 12px 32px rgba(20, 40, 25, 0.14);
-  font-size: 13px;
+  font-size: var(--nv-text-base, 13px);
 }
 
 .account-card-menu .dropdown-item {

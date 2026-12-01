@@ -54,7 +54,7 @@
   margin: 0 0 1.25rem;
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--nv-border, #e5e7eb);
-  font-size: 1.15rem;
+  font-size: var(--nv-text-md, 14px);
   font-weight: 600;
 }
 
