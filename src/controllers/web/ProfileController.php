@@ -33,7 +33,7 @@ class ProfileController extends WebController
         $modelProfile->username = $profileJson['username'] ?? $user->username;
         $modelProfile->first_name = $profileJson['first_name'] ?? $user->first_name;
         $modelProfile->last_name = $profileJson['last_name'] ?? $user->last_name;
-        $modelProfile->email = $profileJson['email'] ?? $user->email;
+        $modelProfile->email = $user->email;
         $modelProfile->id_avatar = $profileJson['id_avatar'] ?? $user->id_avatar;
         $modelProfile->access_token = $user->access_token;
 
