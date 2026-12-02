@@ -63,7 +63,7 @@ class ProfileForm extends Model
             $user->first_name = $this->first_name;
             $user->last_name = $this->last_name;
             $user->username = $this->username;
-            $user->email = $this->email;
+            // The email changes only through the password + code flow (portalium\auth\components\EmailChangeService).
             $user->id_avatar = $this->id_avatar;
             return $user->save();
         }

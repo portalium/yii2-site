@@ -93,6 +93,8 @@ return [
     'Active' => 'Aktif',
     'Passive' => 'Pasif',
     'Email Confirmation' => 'Email Doğrulaması',
+    'Register Phone Confirmation' => 'Kayıt Telefon Onayı',
+    'Phone Confirmation' => 'Telefon Doğrulaması',
     'Disable' => 'Devre Dışı Bırak',
 
     /* Error */

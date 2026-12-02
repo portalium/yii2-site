@@ -28,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
 <?= $form->field($modelProfile, 'first_name')->label(Module::t('First Name'))->textInput(['maxlength' => true]) ?>
 <?= $form->field($modelProfile, 'last_name')->label(Module::t('Last Name'))->textInput(['maxlength' => true]) ?>
 <?= $form->field($modelProfile, 'username')->textInput(['maxlength' => true]) ?>
-<?= $form->field($modelProfile, 'email')->textInput(['maxlength' => true]) ?>
+<?= $form->field($modelProfile, 'email')->textInput(['readonly' => true]) ?>
 <?= $form->field($modelProfile, 'id_avatar')->label(Module::t('Avatar'))->widget("\portalium\storage\widgets\FilePicker", [
     'multiple' => 0,
     'attributes' => ['id_storage'],
